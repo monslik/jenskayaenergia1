@@ -1,0 +1,27 @@
+@page
+@model SiteJenskaiaEnergia.Pages.TarotModel
+@{
+    ViewData["Title"] = "Расклад Таро";
+}
+
+<h1 class="page-title">Расклад на картах Таро</h1>
+<p class="page-lead">Старшие арканы: сформулируйте вопрос, выберите число карт и нажмите кнопку.</p>
+
+<div class="tarot-panel">
+  <div class="tarot-controls">
+    <label for="tarotCount">Карт в раскладе</label>
+    <select id="tarotCount" aria-label="Количество карт">
+      <option value="1">1</option>
+      <option value="3" selected>3</option>
+      <option value="5">5</option>
+      <option value="7">7</option>
+    </select>
+    <button type="button" class="btn btn--primary" id="tarotDraw">Сделать расклад</button>
+  </div>
+  <p id="tarotError" class="text-danger" style="display:none;"></p>
+  <div class="tarot-spread" id="tarotSpread" aria-live="polite"></div>
+</div>
+
+@section Scripts {
+  <script src="~/js/tarot.js" asp-append-version="true"></script>
+}

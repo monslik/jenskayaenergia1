@@ -1,0 +1,21 @@
+@page
+@model SiteJenskaiaEnergia.Pages.MemesModel
+@{
+    ViewData["Title"] = "Каталог мемов";
+}
+
+<h1 class="page-title">Каталог мемов</h1>
+<p class="page-lead">Классические мемы с открытых источников — подписи на русском для настроения.</p>
+
+<div class="meme-grid">
+  @foreach (var m in Model.Memes)
+  {
+    <article class="meme-card">
+      <img src="@m.ImageUrl" alt="@m.Title" loading="lazy" width="400" height="200" />
+      <div class="meme-card__body">
+        <h2 class="meme-card__title">@m.Title</h2>
+        <p class="meme-card__cap">@m.Caption</p>
+      </div>
+    </article>
+  }
+</div>

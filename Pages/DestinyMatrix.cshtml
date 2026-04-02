@@ -1,0 +1,51 @@
+@page
+@model SiteJenskaiaEnergia.Pages.DestinyMatrixModel
+@{
+    ViewData["Title"] = "Матрица судьбы";
+}
+
+<h1 class="page-title">Матрица судьбы</h1>
+<p class="page-lead">Психоматрица Пифагора по дате рождения: распределение цифр и число жизненного пути.</p>
+
+<form method="post" class="matrix-form page-narrow">
+  <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+  <div class="form-group">
+    <label asp-for="BirthDate">Дата рождения</label>
+    <input asp-for="BirthDate" class="form-control" type="date" required />
+  </div>
+  <button type="submit" class="btn btn--primary" style="justify-self: center;">Рассчитать</button>
+</form>
+
+@if (Model.Result != null)
+{
+  var r = Model.Result;
+  <div class="matrix-meta">
+    <p><strong>Дата:</strong> @($"{r.Day:00}.{r.Month:00}.{r.Year}")</p>
+    <p><strong>Число жизненного пути:</strong> @r.LifePath</p>
+    <p><strong>День / месяц / год (суммы цифр):</strong> @r.DayNumber · @r.MonthNumber · @r.YearNumber</p>
+  </div>
+  <p class="page-lead" style="margin-top:2rem;">Квадрат: сколько раз каждая цифра 1–9 встречается в дате (ддммгггг).</p>
+  <div class="matrix-grid" aria-label="Психоматрица">
+    @for (var d = 1; d <= 9; d++)
+    {
+      var n = r.DigitCounts[d];
+      <div class="matrix-cell @(n == 0 ? "matrix-cell--empty" : "")" title="Цифра @d">
+        @if (n > 0)
+        {
+          for (var i = 0; i < n; i++)
+          {
+            @d
+          }
+        }
+        else
+        {
+          <span>·</span>
+        }
+      </div>
+    }
+  </div>
+  <div class="matrix-meta">
+    <p>Много единиц — воля и характер; двоек — энергия общения; троек — интерес к науке и порядку; четвёрок — здоровье; пятёрок — логика; шестёрок — труд и мастерство; семёрок — удача и эстетика; восьмёрок — долг и ответственность; девяток — память и ум.</p>
+  </div>
+}
+

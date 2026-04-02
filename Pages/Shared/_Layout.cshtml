@@ -1,0 +1,78 @@
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="@(ViewData["MetaDescription"] ?? "Женская энергия — практики, юмор, Таро, матрица судьбы и курсы.")" />
+  <title>@(ViewData["Title"] ?? "Женская энергия")</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Manrope:wght@300;500;700&display=swap" />
+  <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+  <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+<body class="site-body">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="site-header__row">
+      <a class="site-logo" asp-page="/Index">Женская энергия</a>
+
+      <button type="button" class="nav-burger" id="navBurger" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav"><span></span></button>
+
+      <div class="site-header__actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему">◐ Тема</button>
+        @if (SignInManager.IsSignedIn(User))
+        {
+          <span class="site-user">@User.Identity?.Name</span>
+          <form class="site-logout" method="post" asp-page="/Account/Logout">
+            <button type="submit" class="btn btn--ghost">Выйти</button>
+          </form>
+        }
+        else
+        {
+          <a class="btn btn--ghost" asp-page="/Account/Login">Вход</a>
+          <a class="btn btn--primary btn--sm" asp-page="/Account/Register">Регистрация</a>
+        }
+      </div>
+
+      <nav class="site-nav site-nav--enhanced" id="siteNav" aria-label="Основное меню">
+        <a class="site-nav__link" asp-page="/Index">Главная</a>
+        <a class="site-nav__link" asp-page="/Memes">Мемы</a>
+
+        <div class="nav-dropdown" data-dropdown>
+          <button type="button" class="nav-dropdown__btn" id="navDdPractices" aria-expanded="false" aria-haspopup="true" aria-controls="navPanelPractices">
+            Практики <span class="nav-dropdown__caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown__panel" id="navPanelPractices" role="menu" aria-labelledby="navDdPractices">
+            <a class="nav-dropdown__item" asp-page="/Tarot" role="menuitem">Таро</a>
+            <a class="nav-dropdown__item" asp-page="/DestinyMatrix" role="menuitem">Матрица судьбы</a>
+            <a class="nav-dropdown__item" asp-page="/BreathingCourse" role="menuitem">Курс «Дыхание маткой»</a>
+          </div>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    @RenderBody()
+  </main>
+
+  <footer class="footer site-footer">
+    <p class="footer__brand">женская энергия · 2026</p>
+    <p class="footer__easter" title="авторская отметка">капец капецкин</p>
+  </footer>
+
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <script defer src="~/js/theme.js" asp-append-version="true"></script>
+  <script defer src="~/js/nav.js" asp-append-version="true"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+  <script defer src="~/js/main.js" asp-append-version="true"></script>
+</body>
+</html>

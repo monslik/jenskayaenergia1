@@ -1,0 +1,37 @@
+@page
+@model SiteJenskaiaEnergia.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<div class="page-narrow">
+  <h1>Вход</h1>
+  <form id="account" method="post" asp-page="/Account/Login">
+    <input type="hidden" asp-for="ReturnUrl" />
+    <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+    <div class="form-group">
+      <label asp-for="Input.Email"></label>
+      <input asp-for="Input.Email" class="form-control" autocomplete="username" />
+      <span asp-validation-for="Input.Email" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+      <label asp-for="Input.Password"></label>
+      <input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+      <span asp-validation-for="Input.Password" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+      <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+        <input asp-for="Input.RememberMe" />
+        <span>@Html.DisplayNameFor(m => m.Input.RememberMe)</span>
+      </label>
+    </div>
+    <button id="loginSubmit" type="submit" class="btn btn--primary" style="width:100%; margin-top:0.5rem;">Войти</button>
+  </form>
+  <p style="text-align:center; margin-top:1rem; color: var(--text-muted); font-size:0.9rem;">
+    Нет аккаунта? <a asp-page="/Account/Register" style="color: var(--accent-rose);">Регистрация</a>
+  </p>
+</div>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial" />
+}

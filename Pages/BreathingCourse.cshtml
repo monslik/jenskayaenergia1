@@ -1,0 +1,71 @@
+@page
+@model SiteJenskaiaEnergia.Pages.BreathingCourseModel
+@{
+    ViewData["Title"] = "Курс: дыхание маткой";
+    ViewData["MetaDescription"] = "Онлайн-курс женского дыхания: мягкая практика для тазового дна, спокойствия и контакта с телом. Оплата на сайте (демо-режим).";
+}
+
+@if (TempData["CheckoutOk"] != null)
+{
+  <div class="alert alert--success" role="status">
+    Спасибо! Заявка принята на адрес <strong>@(TempData["CheckoutEmail"])</strong>.
+    Сейчас включён <strong>демонстрационный режим оплаты</strong> — реальные средства не списываются. Для продакшена подключите ЮKassa, Stripe или другой эквайринг.
+  </div>
+}
+
+<section class="course-hero" data-reveal>
+  <p class="course-hero__tag">онлайн · 7 уроков</p>
+  <h1 class="page-title course-hero__title">Курс «Дыхание маткой»</h1>
+  <p class="page-lead">
+    Мягкая практика направленного дыхания и осознанности в области таза — без медицинских обещаний,
+    с уважением к телу. Подходит для самостоятельной работы дома.
+  </p>
+</section>
+
+<section class="course-section" data-reveal>
+  <h2 class="course-section__h">Что внутри</h2>
+  <ul class="course-list">
+    <li>Базовое диафрагмальное дыхание и связь с маткой / тазовым дном (образно и бережно).</li>
+    <li>Короткие ежедневные сессии по 10–15 минут.</li>
+    <li>Аудио-наводки и чек-листы к каждому уроку.</li>
+    <li>Закрытый чат поддержки (в полной версии проекта).</li>
+  </ul>
+</section>
+
+<section class="course-section course-pay" data-reveal>
+  <div class="course-pay__card">
+    <h2 class="course-section__h">Оплата курса</h2>
+    <p class="course-price"><span class="course-price__val">@BreathingCourseModel.PriceRub.ToString("N0")</span> ₽</p>
+    <p class="course-pay__note">Разовый доступ ко всем материалам. Ниже — форма оплаты (в демо-режиме списание не выполняется).</p>
+
+    <form method="post" asp-page-handler="Checkout" class="course-form">
+      <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+      <div class="form-group">
+        <label asp-for="Input.Email"></label>
+        <input asp-for="Input.Email" class="form-control" autocomplete="email" required />
+        <span asp-validation-for="Input.Email" class="text-danger"></span>
+      </div>
+      <fieldset class="form-group course-fieldset">
+        <legend class="course-legend">Способ оплаты</legend>
+        <label class="course-radio">
+          <input type="radio" asp-for="Input.PaymentMethod" value="card" />
+          Банковская карта (демо)
+        </label>
+        <label class="course-radio">
+          <input type="radio" asp-for="Input.PaymentMethod" value="sbp" />
+          СБП / QR (демо)
+        </label>
+      </fieldset>
+      <label class="course-check">
+        <input asp-for="Input.AgreeTerms" />
+        <span>Согласен(на) с <a href="#" class="course-link">условиями оферты</a> и обработкой персональных данных.</span>
+      </label>
+      <span asp-validation-for="Input.AgreeTerms" class="text-danger"></span>
+      <button type="submit" class="btn btn--primary course-pay__btn">Оплатить и получить доступ</button>
+    </form>
+  </div>
+</section>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial" />
+}

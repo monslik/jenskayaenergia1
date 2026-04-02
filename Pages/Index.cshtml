@@ -1,0 +1,49 @@
+@page
+@model SiteJenskaiaEnergia.Pages.IndexModel
+@{
+    ViewData["Title"] = "Главная";
+    ViewData["MetaDescription"] = "Женская энергия побеждает: гармония, практики и вдохновение.";
+}
+
+<header class="hero">
+  <p class="hero__eyebrow" data-reveal>энергия · баланс · свет</p>
+  <h1 class="hero__title" data-reveal>
+    <span class="hero__line">Женская энергия</span>
+    <span class="hero__line hero__line--accent">побеждает</span>
+    <span class="hero__line hero__line--muted">мужскую</span>
+  </h1>
+  <p class="hero__lead" data-reveal>
+    Не в борьбе — в гармонии: мягкость сильнее удара, интуиция шире логики, поток тише грома.
+  </p>
+  <div class="hero__cta" data-reveal>
+    <button type="button" class="btn btn--primary" id="pulseBtn">Почувствовать поток</button>
+    <span class="hero__hint" id="apiHint"></span>
+  </div>
+</header>
+
+<section class="section section--cards">
+  <h2 class="section__title" data-reveal>Три грани победы</h2>
+  <div class="cards">
+    <article class="card" data-reveal data-tilt>
+      <div class="card__glow"></div>
+      <h3 class="card__title">Принятие</h3>
+      <p class="card__text">Вода обходит камень не силой, а терпением — женская энергия учит текучести.</p>
+    </article>
+    <article class="card" data-reveal data-tilt>
+      <div class="card__glow"></div>
+      <h3 class="card__title">Связь</h3>
+      <p class="card__text">Эмпатия и забота создают поле сильнее любого «я прав».</p>
+    </article>
+    <article class="card" data-reveal data-tilt>
+      <div class="card__glow"></div>
+      <h3 class="card__title">Творчество</h3>
+      <p class="card__text">Рождение идей из пустоты — тайна, которую не перечислит список задач.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section section--quote">
+  <blockquote class="quote" data-reveal>
+    <p>«Там, где мужская энергия строит стены, женская — открывает двери.»</p>
+  </blockquote>
+</section>
